@@ -30,13 +30,14 @@ const getQuizQuestions = async () => {
     const correct_answer = item.correct_answer;
 
     options.sort(() => Math.random() - 0.5);
+
     return {
       question: decodeHTML(item.question),
       options,
       correct_answer,
     };
   });
-
+  totalQuestionSpan.textContent = validQuestionsArray.length;
   console.log(validQuestionsArray);
   //   console.log(questionsArray);
 };
@@ -159,14 +160,14 @@ function showQuestion() {
   }
 }
 
+// -------Start Quiz-------
+
 startButton.addEventListener("click", async () => {
   await getQuizQuestions();
-
-  startScreen.classList.remove("active");
-  quizScreen.classList.add("active");
-
   currentQuestion = 0;
   showQuestion();
+  startScreen.classList.remove("active");
+  quizScreen.classList.add("active");
 });
 
 // creating elements for answersContainer div
