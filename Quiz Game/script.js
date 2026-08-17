@@ -16,24 +16,92 @@ const progressBar = document.querySelector("#progress");
 
 // i want to call an api for a response to get multiple choice questions
 
-let questionsArray = [];
+let validQuestionsArray = [];
+
 const getQuizQuestions = async () => {
   const response = await fetch(
     "https://opentdb.com/api.php?amount=10&type=multiple",
   );
   const jsonResponse = await response.json();
-  questionsArray.push(jsonResponse);
+  //   questionsArray.push(jsonResponse.results);
+  const questions = jsonResponse.results;
+  validQuestionsArray = questions.map((item) => {
+    const options = [...item.incorrect_answers, item.correct_answer];
+    const correct_answer = item.correct_answer;
+
+    options.sort(() => Math.random() - 0.5);
+    return {
+      question: decodeHTML(item.question),
+      options,
+      correct_answer,
+    };
+  });
+
+  console.log(validQuestionsArray);
   //   console.log(questionsArray);
 };
 
-//category
-startButton.addEventListener("click", async (e) => {
+function decodeHTML(html) {
+  const textarea = document.createElement("textarea");
+  textarea.innerHTML = html;
+  return textarea.value;
+}
+
+let currentQuestion = 0;
+
+function showQuestion() {
+  if (currentQuestion < validQuestionsArray.length) {
+    const current = validQuestionsArray[currentQuestion];
+    questionText.textContent = current.question;
+
+    answerContainer.innerHTML = "";
+
+    current.options.forEach((option) => {
+      const button = document.createElement("button");
+
+      button.textContent = option;
+      button.classList.add("answer-btn");
+      button.style.display = "block";
+      button.style.width = "100%";
+      button.style.marginBottom = "20px";
+
+      button.addEventListener("click", () => {
+        console.log("clicked");
+
+        currentQuestion++;
+        showQuestion();
+      });
+
+      answerContainer.appendChild(button);
+    });
+  } else {
+    quizScreen.classList.remove("active");
+    resultScreen.classList.add("active");
+  }
+}
+
+startButton.addEventListener("click", async () => {
   await getQuizQuestions();
+
   startScreen.classList.remove("active");
   quizScreen.classList.add("active");
-  console.log(questionsArray[0].results[0].question);
-  //   questionText.textContext =
-  let question = questionsArray[0].results[0].question;
-  console.log(questionText.textContent);
-  questionText.textContent = question;
+
+  currentQuestion = 0;
+  showQuestion();
 });
+
+// creating elements for answersContainer div
+
+// Restart Quiz
+restartButton.addEventListener("click", restartQuiz);
+
+async function restartQuiz() {
+  console.log("quiz restarted");
+  validQuestionsArray = [];
+  await getQuizQuestions();
+  currentQuestion = 0;
+  showQuestion();
+  console.log(validQuestionsArray);
+  resultScreen.classList.remove("active");
+  quizScreen.classList.add("active");
+}
