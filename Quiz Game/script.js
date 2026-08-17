@@ -49,12 +49,68 @@ function decodeHTML(html) {
 
 let currentQuestion = 0;
 
+// function showQuestion() {
+//   if (currentQuestion < validQuestionsArray.length) {
+//     const current = validQuestionsArray[currentQuestion];
+//     questionText.textContent = current.question;
+
+//     answerContainer.innerHTML = "";
+
+//     current.options.forEach((option) => {
+//       let buttons = [];
+//       const button = document.createElement("button");
+
+//       button.textContent = option;
+//       button.classList.add("answer-btn");
+//       button.style.display = "block";
+//       button.style.width = "100%";
+//       button.style.marginBottom = "20px";
+
+//       buttons.push(button);
+//       console.log(button);
+
+//       button.addEventListener("click", (e) => {
+//         // e.target.textContent === current.correct_answer
+//         //   ? e.target.classList.add("correct")
+//         //   : e.target.classList.add("incorrect");
+//         property =
+//           e.target.textContent === current.correct_answer
+//             ? "correct"
+//             : "incorrect";
+//         console.log(property);
+
+//         setTimeout(() => {
+//           e.target.classList.add(property);
+//           if (property === "incorrect") {
+//             buttons.forEach((button) => {
+//               if (button.textContent === current.correct_answer) {
+//                 button.classList.add("correct");
+//               }
+//             });
+//           }
+//           buttons = [];
+//         }, 3000);
+//         // console.log(e.target.textContent === current.correct_answer);
+//         currentQuestion++;
+//         showQuestion();
+//       });
+
+//       answerContainer.appendChild(button);
+//     });
+//   } else {
+//     quizScreen.classList.remove("active");
+//     resultScreen.classList.add("active");
+//   }
+// }
+
 function showQuestion() {
   if (currentQuestion < validQuestionsArray.length) {
     const current = validQuestionsArray[currentQuestion];
-    questionText.textContent = current.question;
 
+    questionText.textContent = current.question;
     answerContainer.innerHTML = "";
+
+    const buttons = [];
 
     current.options.forEach((option) => {
       const button = document.createElement("button");
@@ -65,11 +121,31 @@ function showQuestion() {
       button.style.width = "100%";
       button.style.marginBottom = "20px";
 
-      button.addEventListener("click", () => {
-        console.log("clicked");
+      buttons.push(button);
 
-        currentQuestion++;
-        showQuestion();
+      button.addEventListener("click", (e) => {
+        buttons.forEach((button) => {
+          button.disabled = true;
+        });
+        const property =
+          e.target.textContent === current.correct_answer
+            ? "correct"
+            : "incorrect";
+
+        e.target.classList.add(property);
+
+        if (property === "incorrect") {
+          buttons.forEach((button) => {
+            if (button.textContent === current.correct_answer) {
+              button.classList.add("correct");
+            }
+          });
+        }
+
+        setTimeout(() => {
+          currentQuestion++;
+          showQuestion();
+        }, 3000);
       });
 
       answerContainer.appendChild(button);
