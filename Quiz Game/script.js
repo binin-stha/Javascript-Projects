@@ -32,7 +32,6 @@ const getQuizQuestions = async () => {
     options.forEach((option) => {
       correctOptions.push(decodeHTML(option));
     });
-    console.log(correctOptions);
     correctOptions.sort(() => Math.random() - 0.5);
 
     return {
@@ -42,8 +41,6 @@ const getQuizQuestions = async () => {
     };
   });
   totalQuestionSpan.textContent = validQuestionsArray.length;
-  console.log(validQuestionsArray);
-  //   console.log(questionsArray);
 };
 
 function decodeHTML(html) {
@@ -53,60 +50,6 @@ function decodeHTML(html) {
 }
 
 let currentQuestion = 0;
-
-// function showQuestion() {
-//   if (currentQuestion < validQuestionsArray.length) {
-//     const current = validQuestionsArray[currentQuestion];
-//     questionText.textContent = current.question;
-
-//     answerContainer.innerHTML = "";
-
-//     current.options.forEach((option) => {
-//       let buttons = [];
-//       const button = document.createElement("button");
-
-//       button.textContent = option;
-//       button.classList.add("answer-btn");
-//       button.style.display = "block";
-//       button.style.width = "100%";
-//       button.style.marginBottom = "20px";
-
-//       buttons.push(button);
-//       console.log(button);
-
-//       button.addEventListener("click", (e) => {
-//         // e.target.textContent === current.correct_answer
-//         //   ? e.target.classList.add("correct")
-//         //   : e.target.classList.add("incorrect");
-//         property =
-//           e.target.textContent === current.correct_answer
-//             ? "correct"
-//             : "incorrect";
-//         console.log(property);
-
-//         setTimeout(() => {
-//           e.target.classList.add(property);
-//           if (property === "incorrect") {
-//             buttons.forEach((button) => {
-//               if (button.textContent === current.correct_answer) {
-//                 button.classList.add("correct");
-//               }
-//             });
-//           }
-//           buttons = [];
-//         }, 3000);
-//         // console.log(e.target.textContent === current.correct_answer);
-//         currentQuestion++;
-//         showQuestion();
-//       });
-
-//       answerContainer.appendChild(button);
-//     });
-//   } else {
-//     quizScreen.classList.remove("active");
-//     resultScreen.classList.add("active");
-//   }
-// }
 
 function showQuestion() {
   currentQuestionSpan.textContent = currentQuestion + 1;
@@ -169,7 +112,6 @@ function showQuestion() {
 
 function getResultMessage(score) {
   let scorePercent = (Number(score) / validQuestionsArray.length) * 100;
-  console.log(scorePercent);
   return scorePercent < 25
     ? "Better luck next time! Keep practicing."
     : scorePercent < 50
@@ -195,13 +137,11 @@ startButton.addEventListener("click", async () => {
 restartButton.addEventListener("click", restartQuiz);
 
 async function restartQuiz() {
-  console.log("quiz restarted");
   scoreSpan.textContent = 0;
   validQuestionsArray = [];
   await getQuizQuestions();
   currentQuestion = 0;
   showQuestion();
-  console.log(validQuestionsArray);
   resultScreen.classList.remove("active");
   finalScoreSpan.textContent = 0;
   quizScreen.classList.add("active");
