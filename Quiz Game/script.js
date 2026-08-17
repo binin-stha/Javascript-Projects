@@ -28,12 +28,16 @@ const getQuizQuestions = async () => {
   validQuestionsArray = questions.map((item) => {
     const options = [...item.incorrect_answers, item.correct_answer];
     const correct_answer = item.correct_answer;
-
-    options.sort(() => Math.random() - 0.5);
+    const correctOptions = [];
+    options.forEach((option) => {
+      correctOptions.push(decodeHTML(option));
+    });
+    console.log(correctOptions);
+    correctOptions.sort(() => Math.random() - 0.5);
 
     return {
       question: decodeHTML(item.question),
-      options,
+      options: correctOptions,
       correct_answer,
     };
   });
@@ -105,6 +109,7 @@ let currentQuestion = 0;
 // }
 
 function showQuestion() {
+  currentQuestionSpan.textContent = currentQuestion + 1;
   if (currentQuestion < validQuestionsArray.length) {
     const current = validQuestionsArray[currentQuestion];
 
@@ -148,7 +153,7 @@ function showQuestion() {
         setTimeout(() => {
           currentQuestion++;
           showQuestion();
-        }, 3000);
+        }, 1000);
       });
 
       answerContainer.appendChild(button);
@@ -178,12 +183,12 @@ restartButton.addEventListener("click", restartQuiz);
 async function restartQuiz() {
   console.log("quiz restarted");
   scoreSpan.textContent = 0;
-  finalScoreSpan.textContent = 0;
   validQuestionsArray = [];
   await getQuizQuestions();
   currentQuestion = 0;
   showQuestion();
   console.log(validQuestionsArray);
   resultScreen.classList.remove("active");
+  finalScoreSpan.textContent = 0;
   quizScreen.classList.add("active");
 }
