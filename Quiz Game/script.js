@@ -161,8 +161,22 @@ function showQuestion() {
   } else {
     quizScreen.classList.remove("active");
     finalScoreSpan.textContent = scoreSpan.textContent;
+    const finalMessage = getResultMessage(finalScoreSpan.textContent);
+    resultMessage.textContent = finalMessage;
     resultScreen.classList.add("active");
   }
+}
+
+function getResultMessage(score) {
+  let scorePercent = (Number(score) / validQuestionsArray.length) * 100;
+  console.log(scorePercent);
+  return scorePercent < 25
+    ? "Better luck next time! Keep practicing."
+    : scorePercent < 50
+      ? "Not bad! A little more practice will help."
+      : scorePercent < 75
+        ? "ood job! You are getting the hang of it."
+        : "Excellent! You really know your stuff!";
 }
 
 // -------Start Quiz-------
