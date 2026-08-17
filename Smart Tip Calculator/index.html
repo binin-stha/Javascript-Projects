@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Tip Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Welcome to Smart Tip Calculator!</h1>
+    </header>
+    <main>
+      <form>
+        <fieldset>
+          <legend>Tip Calculator</legend>
+          <p>
+            <label for="billAmount">Bill Amount: Rs</label>
+            <input type="number" id="billAmount" name="billAmount" min="10" />
+          </p>
+          <p>
+            <label for="tipPercent">Tip Percent: </label>
+            <input
+              type="number"
+              id="tipPercent"
+              name="tipPercent"
+              min="5"
+              max="25"
+              value="5"
+            />
+            <span>%</span>
+          </p>
+          <p>
+            <label for="numberOfPeople">Total Number of People: </label>
+            <input
+              type="number"
+              id="numberOfPeople"
+              name="numberOfPeople"
+              min="1"
+              value="1"
+            />
+          </p>
+          <button type="submit" id="submit" class="btn">Calculate</button>
+          <button type="reset" class="btn" id="reset">Reset</button>
+        </fieldset>
+      </form>
+      <div id="result" class="result">
+        <p>Tip Amount: Rs <span id="tip">0</span></p>
+        <p>Total Bill With Tip: Rs <span id="totalBill">0</span></p>
+        <p>Bill Per Person: Rs <span id="billPerPerson">0</span></p>
+      </div>
+      <div id="error" class="result"></div>
+    </main>
+  </body>
+</html>
