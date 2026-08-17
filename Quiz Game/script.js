@@ -53,6 +53,7 @@ let currentQuestion = 0;
 
 function showQuestion() {
   currentQuestionSpan.textContent = currentQuestion + 1;
+
   if (currentQuestion < validQuestionsArray.length) {
     const current = validQuestionsArray[currentQuestion];
 
@@ -95,6 +96,7 @@ function showQuestion() {
 
         setTimeout(() => {
           currentQuestion++;
+          updateProgressBar(currentQuestion);
           showQuestion();
         }, 1000);
       });
@@ -108,6 +110,13 @@ function showQuestion() {
     resultMessage.textContent = finalMessage;
     resultScreen.classList.add("active");
   }
+}
+
+// Update progress bar
+function updateProgressBar(questionNumber) {
+  let progressPercent =
+    ((questionNumber + 1) / validQuestionsArray.length) * 100;
+  progressBar.style.width = `${progressPercent}%`;
 }
 
 function getResultMessage(score) {
@@ -144,5 +153,6 @@ async function restartQuiz() {
   showQuestion();
   resultScreen.classList.remove("active");
   finalScoreSpan.textContent = 0;
+  progressBar.style.width = "0%";
   quizScreen.classList.add("active");
 }
