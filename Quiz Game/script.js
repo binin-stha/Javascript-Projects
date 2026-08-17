@@ -140,6 +140,8 @@ function showQuestion() {
               button.classList.add("correct");
             }
           });
+        } else {
+          scoreSpan.textContent = Number(scoreSpan.textContent) + 1;
         }
 
         setTimeout(() => {
@@ -152,6 +154,7 @@ function showQuestion() {
     });
   } else {
     quizScreen.classList.remove("active");
+    finalScoreSpan.textContent = scoreSpan.textContent;
     resultScreen.classList.add("active");
   }
 }
@@ -173,6 +176,8 @@ restartButton.addEventListener("click", restartQuiz);
 
 async function restartQuiz() {
   console.log("quiz restarted");
+  scoreSpan.textContent = 0;
+  finalScoreSpan.textContent = 0;
   validQuestionsArray = [];
   await getQuizQuestions();
   currentQuestion = 0;
